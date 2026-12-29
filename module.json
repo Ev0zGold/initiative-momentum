@@ -9,7 +9,8 @@
                     }
                 ],
     "compatibility":  {
-                          "minimum":  "14"
+                          "minimum":  "14",
+                          "verified":  "14.368"
                       },
     "esmodules":  [
                       "scripts/main.js"
@@ -27,7 +28,8 @@
                                               "id":  "dnd5e",
                                               "type":  "system",
                                               "compatibility":  {
-                                                                    "minimum":  "6.0.5"
+                                                                    "minimum":  "6.0.5",
+                                                                    "verified":  "6.0.5"
                                                                 }
                                           }
                                       ]

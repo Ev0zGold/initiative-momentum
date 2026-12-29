@@ -1,6 +1,6 @@
 # Initiative Momentum
 
-Public alpha candidate, v0.1.0-alpha.2 — Matthew Figuerado
+Public alpha, v0.1.0-alpha.2 — Matthew Figuerado
 
 A D&D5e house rule for Foundry VTT:
 
@@ -27,7 +27,7 @@ The UI includes combat tracker, token and character sheet indicators and animate
 - Actors with multiple combatant entries can be ambiguous; the service fails closed instead of guessing.
 - Rapid or simultaneous attacks across clients, unusual attack workflows, combat resets, and third-party automation compatibility are not certified.
 - Only the versions listed above have been runtime-tested. Custom sheets and other versions are unverified.
-- This candidate contains changes after the live-tested build; native Foundry regression testing is required before distribution.
+- Alpha.2 passed native Foundry regression testing for startup registration, initiative privacy, attack modification and momentum consumption. Simultaneous attacks and additional multiplayer edge cases remain under testing.
 
 For upgrades from an earlier alpha, end any existing combat before switching builds. Do not enable the legacy module at the same time.
 
