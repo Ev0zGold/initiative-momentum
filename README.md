@@ -1,8 +1,8 @@
 # Initiative Momentum
 
-Public alpha, v0.1.0-alpha.2 — Matthew Figuerado
+Public alpha, v0.1.0-alpha.3 — Matthew Figuerado
 
-A D&D5e house rule for Foundry VTT:
+Initiative Momentum is a homebrew house rule. Natural 20 - Combat Ready: the first attack has advantage. Natural 1 - Caught Off Guard: the first attack has disadvantage. I created this module to automate that process for ease of play and quality of life.
 
 - Natural 20 on initiative: advantage on the first attack roll of combat.
 - Natural 1 on initiative: disadvantage on the first attack roll of combat.

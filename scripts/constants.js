@@ -7,7 +7,7 @@ export const MODULE_ID = "initiative-momentum";
 
 export const MODULE_TITLE = "Initiative Momentum";
 
-export const MODULE_VERSION = "0.1.0-alpha.2";
+export const MODULE_VERSION = "0.1.0-alpha.3";
 
 export const LEGACY_MODULE_ID = "shattered-realms-automation";
 

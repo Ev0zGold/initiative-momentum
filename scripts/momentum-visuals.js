@@ -55,12 +55,12 @@ export function createMomentumIndicator(state) {
     indicator.dataset.momentumMode = state.mode;
 
     const label = advantage
-        ? "Initiative Momentum"
-        : "Initiative Fumble";
+        ? "Combat Ready"
+        : "Caught Off Guard";
 
     const description = advantage
-        ? "Advantage on your first attack roll of combat."
-        : "Disadvantage on your first attack roll of combat.";
+        ? "Your first attack has advantage."
+        : "Your first attack has disadvantage.";
 
     indicator.title = description;
     indicator.setAttribute(

@@ -65,7 +65,7 @@ function configureAttack(rolls, config, dialog, message) {
 
     if (!game.users.activeGM || message?.create === false) {
       ui.notifications.warn(
-        "Initiative Momentum requires an active GM and a chat-posted attack."
+        !game.users.activeGM ? "The Game Master has disconnected." : "No chat message displayed."
       );
       return;
     }
@@ -79,7 +79,7 @@ function configureAttack(rolls, config, dialog, message) {
     ) {
       stats.duplicates++;
       ui.notifications.warn(
-        "Initiative Momentum is awaiting confirmation of the previous attack."
+        "The last attack still needs to be deployed."
       );
       return;
     }

@@ -1,7 +1,7 @@
 {
     "id":  "initiative-momentum",
     "title":  "Initiative Momentum",
-    "version":  "0.1.0-alpha.2",
+    "version":  "0.1.0-alpha.3",
     "authors":  [
                     {
                         "name":  "Matthew Figuerado",
@@ -38,12 +38,12 @@
                    "styles/momentum.css",
                    "styles/chat-notifications.css"
                ],
-    "description":  "Natural 20 on initiative grants advantage on the first attack roll of combat. Natural 1 imposes disadvantage.",
+    "description":  "Initiative Momentum is a homebrew house rule. Natural 20 - Combat Ready: the first attack has advantage. Natural 1 - Caught Off Guard: the first attack has disadvantage. Created to automate the process for ease of play and quality of life.",
     "license":  "LICENSE",
     "readme":  "README.md",
     "url":  "https://github.com/Ev0zGold/initiative-momentum",
     "manifest":  "https://raw.githubusercontent.com/Ev0zGold/initiative-momentum/main/module.json",
-    "download":  "https://github.com/Ev0zGold/initiative-momentum/releases/download/v0.1.0-alpha.2/initiative-momentum.zip",
+    "download":  "https://github.com/Ev0zGold/initiative-momentum/releases/download/v0.1.0-alpha.3/initiative-momentum.zip",
     "bugs":  "https://github.com/Ev0zGold/initiative-momentum/issues",
     "changelog":  "https://github.com/Ev0zGold/initiative-momentum/releases"
 }

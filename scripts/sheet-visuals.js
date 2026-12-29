@@ -133,14 +133,14 @@ export function createSheetBanner(mode, compact = false) {
     title.className = "im-sheet-banner-title";
 
     title.textContent = advantage
-        ? "Initiative Momentum"
+        ? "Combat Ready"
         : "Initiative Fumble";
 
     const description = document.createElement("div");
 
     description.textContent = advantage
-        ? "Advantage on your first attack roll of combat."
-        : "Disadvantage on your first attack roll of combat.";
+        ? "Your first attack has advantage."
+        : "Your first attack has disadvantage.";
 
     content.append(title, description);
     banner.append(icon, content);

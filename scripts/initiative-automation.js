@@ -128,8 +128,8 @@ async function announce(message, combatant, natural) {
     }
 
     const content = natural === 20
-        ? "<p><strong>Initiative Momentum</strong>: Natural 20. Advantage on the first attack roll.</p>"
-        : "<p><strong>Initiative Fumble</strong>: Natural 1. Disadvantage on the first attack roll.</p>";
+        ? "<p><strong>Combat Ready</strong>: Nat 20. Your first attack has advantage.</p>"
+        : "<p><strong>Caught Off Guard</strong>: Nat 1. Your first attack has disadvantage.</p>";
 
     const notification = await ChatMessage.create({
         content,

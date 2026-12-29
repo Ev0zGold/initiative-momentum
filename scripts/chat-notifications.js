@@ -22,10 +22,10 @@ export function getNotificationData(natural) {
             natural: 20,
             mode: MODES.ADVANTAGE,
             theme: "golden-triumph",
-            title: "Initiative Momentum",
-            subtitle: "Natural 20 on initiative!",
+            title: "Combat Ready",
+            subtitle: "Nat 20",
             description:
-                "Advantage on your first attack roll of combat.",
+                "Your first attack has advantage.",
             icon: "fa-angles-up"
         };
     }
@@ -35,10 +35,10 @@ export function getNotificationData(natural) {
             natural: 1,
             mode: MODES.DISADVANTAGE,
             theme: "crimson-chaos",
-            title: "Initiative Fumble",
-            subtitle: "Natural 1 on initiative!",
+            title: "Caught Off Guard",
+            subtitle: "Nat 1",
             description:
-                "Disadvantage on your first attack roll of combat.",
+                "Your first attack has disadvantage.",
             icon: "fa-angles-down"
         };
     }
