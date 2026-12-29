@@ -1,0 +1,487 @@
+/* Initiative Momentum - Chat Celebrations */
+
+.im-celebration {
+    --accent: #e8b85c;
+    --glow: #ffcf57;
+    --panel: #30291d;
+    --im-border-speed: 2.5s;
+    --im-settled-speed: 12s;
+    --im-glow-strength: 20px;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 3px;
+    margin: 4px 0;
+    border-radius: 9px;
+    background: var(--accent);
+    box-shadow: 0 0 4px var(--accent);
+}
+
+.im-celebration.fumble {
+    --accent: #ed6464;
+    --glow: #ff7138;
+    --panel: #352124;
+}
+
+/* Animated celebration */
+
+.im-celebration.im-animation-enabled {
+    background: transparent;
+    animation: im-chat-glow 1.6s ease-in-out infinite;
+}
+
+.im-celebration.im-animation-enabled::before {
+    content: "";
+    position: absolute;
+    inset: -150%;
+    z-index: -1;
+
+    background: conic-gradient(
+        transparent 0%,
+        var(--accent) 12%,
+        #ffffff 15%,
+        var(--glow) 18%,
+        transparent 30%,
+        transparent 50%,
+        var(--accent) 62%,
+        #ffffff 65%,
+        var(--glow) 68%,
+        transparent 80%
+    );
+
+    animation: im-chat-border-spin
+        var(--im-border-speed) linear infinite;
+}
+
+/* Card layout */
+
+.im-celebration .im-celebration-inner {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    background: var(--panel);
+    border-radius: 6px;
+    padding: 12px;
+    color: #f5f5f5;
+}
+
+.im-celebration .im-celebration-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.im-celebration .im-celebration-details {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.im-celebration .im-celebration-die {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    color: var(--accent);
+
+    filter: drop-shadow(
+        0 0 7px var(--accent)
+    );
+}
+
+.im-celebration.im-animation-enabled
+.im-celebration-die {
+    animation: im-chat-die-pulse
+        1.8s ease-in-out infinite;
+}
+
+.im-celebration .im-celebration-title {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: var(--accent);
+    line-height: 1.3;
+}
+
+.im-celebration .im-celebration-actor {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 4px 0;
+    color: #f5f5f5;
+    overflow-wrap: anywhere;
+}
+
+.im-celebration .im-celebration-subtitle {
+    font-size: 11px;
+    color: #dddddd;
+    line-height: 1.4;
+}
+
+.im-celebration .im-celebration-effect {
+    border-top: 1px solid var(--accent);
+    padding-top: 9px;
+    margin-top: 10px;
+    color: var(--accent);
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* Decorative particles */
+
+.im-celebration .im-celebration-particle {
+    display: none;
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 7px var(--glow);
+    pointer-events: none;
+}
+
+.im-celebration.im-animation-enabled
+.im-celebration-particle {
+    display: block;
+
+    animation: im-chat-particle-rise
+        2s ease-in-out infinite;
+}
+
+/* Settled celebration */
+
+.im-celebration.im-animation-enabled.settled {
+    animation: none;
+    box-shadow: 0 0 4px var(--accent);
+}
+
+.im-celebration.im-animation-enabled.settled::before {
+    animation-duration: var(--im-settled-speed);
+    opacity: 0.65;
+}
+
+.im-celebration.im-animation-enabled.settled
+.im-celebration-particle {
+    display: none;
+    animation: none;
+}
+
+.im-celebration.im-animation-enabled.settled
+.im-celebration-die {
+    animation: none;
+}
+
+/* Animation disabled */
+
+.im-celebration.im-animation-disabled {
+    animation: none;
+    background: var(--accent);
+    box-shadow: none;
+}
+
+.im-celebration.im-animation-disabled::before {
+    content: none;
+    animation: none;
+}
+
+.im-celebration.im-animation-disabled
+.im-celebration-die {
+    animation: none;
+}
+
+.im-celebration.im-animation-disabled
+.im-celebration-particle {
+    display: none;
+    animation: none;
+}
+
+/* Animation keyframes */
+
+@keyframes im-chat-border-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes im-chat-glow {
+    50% {
+        box-shadow:
+            0 0 var(--im-glow-strength) var(--glow);
+    }
+}
+
+@keyframes im-chat-die-pulse {
+    50% {
+        transform: scale(1.09);
+
+        filter: drop-shadow(
+            0 0 12px var(--glow)
+        );
+    }
+}
+
+@keyframes im-chat-particle-rise {
+    0%, 100% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: translateY(-12px);
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .im-celebration,
+    .im-celebration::before,
+    .im-celebration * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .im-celebration.im-animation-enabled {
+        background: var(--accent);
+        box-shadow: none;
+    }
+
+    .im-celebration.im-animation-enabled::before {
+        content: none;
+    }
+
+    .im-celebration
+    .im-celebration-particle {
+        display: none !important;
+    }
+
+    .im-celebration
+    .im-celebration-die {
+        filter: none;
+    }
+}
+
+/* =========================================
+   IM INTENSITY CONTROLS
+   ========================================= */
+
+.im-celebration.im-intensity-low {
+    --im-border-speed: 6s;
+    --im-settled-speed: 20s;
+    --im-glow-strength: 5px;
+}
+
+.im-celebration.im-intensity-medium {
+    --im-border-speed: 4s;
+    --im-settled-speed: 16s;
+    --im-glow-strength: 12px;
+}
+
+.im-celebration.im-intensity-high {
+    --im-border-speed: 2.5s;
+    --im-settled-speed: 12s;
+    --im-glow-strength: 20px;
+}
+
+.im-celebration.im-no-die-pulse
+.im-celebration-die {
+    animation: none !important;
+}
+
+.im-celebration
+.im-celebration-particle.im-particle-suppressed {
+    display: none !important;
+    animation: none !important;
+}
+
+.im-celebration.im-intensity-off {
+    background: var(--accent);
+    box-shadow: none;
+    animation: none !important;
+    transition: none !important;
+}
+
+.im-celebration.im-intensity-off::before {
+    content: none !important;
+    animation: none !important;
+}
+
+.im-celebration.im-intensity-off *,
+.im-celebration.im-intensity-off *::before,
+.im-celebration.im-intensity-off *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+.im-celebration.im-intensity-off
+.im-celebration-particle {
+    display: none !important;
+}
+
+.im-celebration.im-intensity-off
+.im-celebration-die {
+    filter: none;
+}
+
+.im-celebration.im-settled-animation-disabled.settled {
+    background: var(--accent);
+    box-shadow: none;
+    animation: none !important;
+}
+
+.im-celebration.im-settled-animation-disabled.settled::before {
+    content: none !important;
+    animation: none !important;
+}
+
+/* Preserve system accessibility preferences. */
+
+@media (prefers-reduced-motion: reduce) {
+    .im-celebration,
+    .im-celebration::before,
+    .im-celebration::after,
+    .im-celebration *,
+    .im-celebration *::before,
+    .im-celebration *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .im-celebration {
+        background: var(--accent);
+        box-shadow: none;
+    }
+
+    .im-celebration::before {
+        content: none !important;
+    }
+
+    .im-celebration
+    .im-celebration-particle {
+        display: none !important;
+    }
+
+    .im-celebration
+    .im-celebration-die {
+        filter: none;
+    }
+}
+
+/* END IM INTENSITY CONTROLS */
+
+/* =========================================
+   IM CELEBRATION PREVIEW
+   ========================================= */
+
+.im-celebration-preview-panel {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid
+        var(--color-border-light-2, #777);
+    border-radius: 8px;
+}
+
+.im-celebration-preview-panel h3 {
+    margin: 0 0 8px;
+}
+
+.im-celebration-preview-panel .hint {
+    overflow-wrap: anywhere;
+}
+
+.im-celebration-preview-panel .im-preview-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.im-celebration-preview-panel .im-preview-button {
+    flex: 1 1 135px;
+    min-width: 0;
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    white-space: normal;
+}
+
+.im-celebration-preview-panel .im-preview-button span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.im-celebration-preview-panel
+.im-preview-button[data-im-preview-action="natural20"] {
+    border-color: #e8b85c;
+}
+
+.im-celebration-preview-panel
+.im-preview-button[data-im-preview-action="natural20"] i {
+    color: #e8b85c;
+}
+
+.im-celebration-preview-panel
+.im-preview-button[data-im-preview-action="natural1"] {
+    border-color: #ed6464;
+}
+
+.im-celebration-preview-panel
+.im-preview-button[data-im-preview-action="natural1"] i {
+    color: #ed6464;
+}
+
+.im-celebration-preview-panel
+.im-preview-button:focus-visible {
+    outline: 2px solid
+        var(--color-border-highlight, #e8b85c);
+    outline-offset: 2px;
+}
+
+.im-celebration-preview-panel
+.im-preview-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.im-celebration-preview-panel .im-preview-notice {
+    font-size: 12px;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.im-celebration-preview-panel .im-preview-notice:empty {
+    display: none;
+}
+
+.im-celebration-preview-panel .im-preview-output {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+}
+
+.im-celebration-preview-panel .im-preview-output:empty {
+    display: none;
+}
+
+.im-celebration-preview-panel
+.im-preview-output .im-celebration {
+    max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .im-celebration-preview-panel .im-preview-button {
+        animation: none !important;
+        transition: none !important;
+    }
+}

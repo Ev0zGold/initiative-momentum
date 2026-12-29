@@ -1,0 +1,47 @@
+{
+    "id":  "initiative-momentum",
+    "title":  "Initiative Momentum",
+    "version":  "0.1.0-alpha.2",
+    "authors":  [
+                    {
+                        "name":  "Matthew Figuerado",
+                        "discord":  "Ev0z_Gold"
+                    }
+                ],
+    "compatibility":  {
+                          "minimum":  "14"
+                      },
+    "esmodules":  [
+                      "scripts/main.js"
+                  ],
+    "languages":  [
+                      {
+                          "lang":  "en",
+                          "name":  "English",
+                          "path":  "lang/en.json"
+                      }
+                  ],
+    "relationships":  {
+                          "systems":  [
+                                          {
+                                              "id":  "dnd5e",
+                                              "type":  "system",
+                                              "compatibility":  {
+                                                                    "minimum":  "6.0.5"
+                                                                }
+                                          }
+                                      ]
+                      },
+    "styles":  [
+                   "styles/momentum.css",
+                   "styles/chat-notifications.css"
+               ],
+    "description":  "Natural 20 on initiative grants advantage on the first attack roll of combat. Natural 1 imposes disadvantage.",
+    "license":  "LICENSE",
+    "readme":  "README.md",
+    "url":  "https://github.com/Ev0zGold/initiative-momentum",
+    "manifest":  "https://raw.githubusercontent.com/Ev0zGold/initiative-momentum/main/module.json",
+    "download":  "https://github.com/Ev0zGold/initiative-momentum/releases/download/v0.1.0-alpha.2/initiative-momentum.zip",
+    "bugs":  "https://github.com/Ev0zGold/initiative-momentum/issues",
+    "changelog":  "https://github.com/Ev0zGold/initiative-momentum/releases"
+}
